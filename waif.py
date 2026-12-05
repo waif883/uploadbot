@@ -122,14 +122,19 @@ def upload_to_mixcloud(program: RadioProgram,
     files = {
         'mp3': (file, open(file, 'rb'), 'audio/mpeg'),
     }
-    
-    url = f"https://api.mixcloud.com/upload/?access_token={secrets['MIXCLOUD']['ACCESS_TOKEN']}"
+    files = files | data
+
+    response = requests.post('https://upload-api.mixcloud.com/', headers=headers, files=files)
+    headers = {
+        "Authorization": f"Bearer {secrets['MIXCLOUD']['OATH_TOKEN']}"
+    }
+    url = "https://upload-api.mixcloud.com/"
 
     logging.info(f"Posting to {url} with content:")
     logging.info(data)
     logging.info(files)
 
-    r = requests.post(url, files=files, data=data)
+    r = requests.post(url, files=files, headers=headers)
     if r.status_code == 200:
         logging.info("Successful upload.")
         logging.info(r.json())
