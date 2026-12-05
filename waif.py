@@ -120,11 +120,10 @@ def upload_to_mixcloud(program: RadioProgram,
     }
 
     files = {
-        'mp3': (file, open(file, 'rb'), 'audio/mpeg'),
+        'mp3': (file, open(file, 'rb')),
     }
     files = files | data
 
-    response = requests.post('https://upload-api.mixcloud.com/', headers=headers, files=files)
     headers = {
         "Authorization": f"Bearer {secrets['MIXCLOUD']['OATH_TOKEN']}"
     }
