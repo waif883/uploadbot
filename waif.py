@@ -123,6 +123,7 @@ def upload_to_mixcloud(program: RadioProgram,
         'mp3': (file, open(file, 'rb')),
     }
     files = files | data
+    files['name'] = (None, 'API Upload')
 
     headers = {
         "Authorization": f"Bearer {secrets['MIXCLOUD']['OATH_TOKEN']}"
