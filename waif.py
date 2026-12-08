@@ -104,26 +104,24 @@ def upload_to_mixcloud(program: RadioProgram,
     start_12hr = archive_datetime.strftime("%I%p")
     end_12hr = archive_end_datetime.strftime("%I%p")
     data = {
-        'name': f"{program.name} {archive_datetime.month}/{archive_datetime.day}/{archive_datetime.year} {start_12hr}-{end_12hr}", 
-        'description': description, 
-        'publish_date': '',
+        'name': (None, f"{program.name} {archive_datetime.month}/{archive_datetime.day}/{archive_datetime.year} {start_12hr}-{end_12hr}"), 
+        'description': (None, description), 
         'user': 'WAIF883'
     }
 
     # add tags
     for n, tag in enumerate(tags):
         data = data | {
-            f'tags-{n}-tag': tag
+            f'tags-{n}-tag': (None, tag)
         }
     data |= {
-        f'tags-{n+1}-tag': f"WAIF: {program.name}"
+        f'tags-{n+1}-tag': (None, f"WAIF: {program.name}")
     }
 
     files = {
         'mp3': (file, open(file, 'rb')),
     }
     files = files | data
-    files['name'] = (None, 'API Upload')
 
     headers = {
         "Authorization": f"Bearer {secrets['MIXCLOUD']['OATH_TOKEN']}"
