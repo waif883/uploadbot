@@ -37,6 +37,8 @@ class RadioProgram:
         
     def _get_day_int(self, day: str):
         day = day.strip()
+        if day[0].islower():
+            day = day[0].upper() + day[1:]
         return next(iter([i for i, day_str in utils.WEEKDAYS.items() if day_str == day]), None)
     
     def _get_num_hours(self):
